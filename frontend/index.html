@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A calculator with percentages, powers and square roots." />
+    <meta name="theme-color" content="#f2f1ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101412" media="(prefers-color-scheme: dark)" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c52'/%3E%3Cpath d='M9 12h14M9 20h14' stroke='white' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <title>Calculator</title>
+    <script>
+      // Apply a stored theme before the first paint, so neither theme flashes.
+      try {
+        const theme = localStorage.getItem('calculator-theme')
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme
+          const color = theme === 'dark' ? '#101412' : '#f2f1ec'
+          for (const meta of document.querySelectorAll('meta[name="theme-color"]'))
+            meta.content = color
+        }
+      } catch {
+        // Storage is blocked: the stylesheet follows the system.
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

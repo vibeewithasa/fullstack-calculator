@@ -1,0 +1,39 @@
+# Dependencies, builds and caches
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+
+# Binaries
+*.exe
+*.test
+/backend/server
+
+# Coverage artifacts (the summary lives in COVERAGE.md)
+coverage/
+*.out
+
+# Local environment, logs and editor files
+.env
+.env.*
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local tooling output
+graphify-out/
+.serena/
+.playwright-cli/
+.claude/
+
+# Private notes, temporary files and keys
+private/
+*.private.md
+*.tmp
+*.bak
+*.swp
+*~
+*.pem
+*.key

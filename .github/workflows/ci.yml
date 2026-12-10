@@ -1,0 +1,134 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.27.x'
+          cache: false # no third-party modules, so there is no go.sum to key on
+      - name: Check formatting
+        run: |
+          unformatted="$(gofmt -l .)"
+          echo "$unformatted"
+          test -z "$unformatted"
+      - run: go vet ./...
+      - run: go test -count=1 -coverprofile=coverage.out ./...
+      - run: go tool cover -func=coverage.out
+      - run: go build ./...
+      - uses: actions/upload-artifact@v7
+        with:
+          name: backend-coverage
+          path: backend/coverage.out
+          if-no-files-found: error
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run coverage
+      - run: npm run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: frontend-coverage
+          path: frontend/coverage
+          if-no-files-found: error
+
+  compose:
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Require Docker Compose 2.17 or newer
+        run: |
+          docker version
+          version="$(docker compose version --short)"
+          echo "Docker Compose $version"
+          printf '2.17.0\n%s\n' "${version#v}" | sort --version-sort --check=quiet
+      - name: Validate the Compose file
+        run: docker compose config --quiet
+      - name: Build the images
+        run: docker compose build
+        timeout-minutes: 8
+      - name: Start the services
+        run: docker compose up --detach
+        timeout-minutes: 2
+      - name: Smoke test through the frontend
+        run: node .github/scripts/compose-smoke.mjs
+        timeout-minutes: 3
+      - name: Recreate the backend and test again
+        shell: bash
+        timeout-minutes: 3
+        run: |
+          state() {
+            docker inspect --format '{{.Id}} {{.State.StartedAt}} {{.State.Status}} ip={{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' \
+              "$(docker compose ps --all --quiet "$1")"
+          }
+          backend_before="$(state backend)"
+          frontend_before="$(state frontend)"
+          docker compose up --detach --force-recreate backend
+          backend_after="$(state backend)"
+          frontend_after="$(state frontend)"
+
+          printf 'backend  before: %s\nbackend  after:  %s\n' "$backend_before" "$backend_after"
+          printf 'frontend before: %s\nfrontend after:  %s\n' "$frontend_before" "$frontend_after"
+          if [ "${backend_before##*ip=}" = "${backend_after##*ip=}" ]; then
+            echo 'The backend kept its IP address.'
+          else
+            echo 'The backend IP address changed.'
+          fi
+
+          # A new container ID means recreated; a new start time means restarted.
+          if [ "${backend_before%% *}" = "${backend_after%% *}" ]; then
+            echo '::error::The backend was not recreated.'
+            exit 1
+          fi
+          if [ "$(cut -d' ' -f2 <<<"$frontend_before")" = "$(cut -d' ' -f2 <<<"$frontend_after")" ]; then
+            echo '::error::The frontend was not restarted after the backend was recreated.'
+            exit 1
+          fi
+
+          node .github/scripts/compose-smoke.mjs
+      - name: Show status and logs
+        if: failure() || cancelled()
+        run: |
+          docker compose ps --all
+          docker compose logs --no-color --timestamps
+      - name: Shut down
+        if: always()
+        run: docker compose down --remove-orphans --timeout 10

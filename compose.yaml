@@ -1,0 +1,15 @@
+services:
+  backend:
+    build: ./backend
+    # Not published: only the frontend reaches it, over the Compose network.
+
+  frontend:
+    build: ./frontend
+    ports:
+      - '127.0.0.1:3000:80'
+    depends_on:
+      backend:
+        condition: service_started
+        # nginx resolves the backend once, so restart it when Compose recreates or
+        # restarts the backend.
+        restart: true
