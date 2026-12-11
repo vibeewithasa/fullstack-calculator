@@ -112,6 +112,21 @@ images built and the smoke test passed through nginx, then the check that the
 frontend restarts failed: `up --force-recreate backend` left the frontend out of
 the Compose project. The services were removed afterwards.
 
+[Run 48683892616](https://github.com/vibeewithasa/fullstack-calculator/actions/runs/48683892616),
+commit `0575ca227e1a6c83c6d8acee1fb4d4c03882b686`: **all three jobs passed**. Its
+`backend/` and `frontend/` files have the fingerprint above.
+
+| Check                       | Result, read from the job logs                                                  |
+| --------------------------- | ------------------------------------------------------------------------------- |
+| Backend, Go 1.27.4 on Linux | 95.7% of statements; `backend-coverage` uploaded                                |
+| Frontend, Node 22 on Linux  | 189 of 189 tests, 100% coverage, production build; `frontend-coverage` uploaded |
+| Compose 5.1.3               | both images built and both services started                                     |
+| Smoke test through nginx    | page and two assets, all seven operations, two structured errors                |
+| Backend recreation          | new container, same IP address (`172.18.0.2`)                                   |
+| Frontend                    | same container, stopped and started again by `restart: true`                    |
+| API after recreation        | the same smoke test passed again                                                |
+| Cleanup                     | both containers and the network removed                                         |
+
 ## Browser-to-API checks
 
 Run by the AI coding agent in headless-controlled Chrome against the production
@@ -176,7 +191,9 @@ From the expanded calculator, before this refinement:
 ## Not verified
 
 - Docker on the development machine, which does not have it.
-- A frontend restart after Compose recreates the backend: not yet seen in a run.
+- The API after a backend that changes its IP address: it kept the same one in
+  the run above.
+- `docker compose restart backend`, and restarts made outside Compose.
 - A real clipboard write after the review corrections; the call itself is
   unchanged.
 - Screen readers, Firefox, Safari, real phones, macOS, Linux outside CI, Node 24
