@@ -4,7 +4,9 @@ Recorded on 2026-12-10 from real runs of the commands below.
 
 ## Tested state
 
-- Repository state: working tree on branch `main` with no commits yet.
+- Application commit: `9428822625a7835327bccb8b593a1039b54db0ce`
+  (`feat: implement full-stack calculator`). The results below were measured on
+  the working tree that became that commit and then reproduced from a clean clone.
 - Fingerprint of the `backend/` and `frontend/` files:
   `26fbdb55d3ae66bf30e096ef23ec987a9639f214`
 
@@ -26,13 +28,13 @@ Rerun on 2026-12-10 after the final review corrections. The fingerprint of
 `backend/` alone, with the same method limited to that folder, is
 `6efb2d61b1f72d00cabbfa0f582af8367f5b9992`.
 
-| Command                                        | Result                      |
-| ---------------------------------------------- | --------------------------- |
-| `gofmt -l .`                                   | passed, no files listed     |
-| `go vet ./...`                                 | passed                      |
-| `go test -count=1 ./... "-coverprofile=..."`   | passed                      |
-| `go tool cover "-func=coverage.out"`           | total 95.7% of statements   |
-| `go build ./...`                               | passed                      |
+| Command                                      | Result                    |
+| -------------------------------------------- | ------------------------- |
+| `gofmt -l .`                                 | passed, no files listed   |
+| `go vet ./...`                               | passed                    |
+| `go test -count=1 ./... "-coverprofile=..."` | passed                    |
+| `go tool cover "-func=coverage.out"`         | total 95.7% of statements |
+| `go build ./...`                             | passed                    |
 
 Tests: 13 test functions, 139 test runs including subtests, 0 failed, 0 skipped.
 
@@ -59,8 +61,8 @@ Not covered: `main`, which only opens the listener, and the branch in
 | `npm run coverage`     | passed                       |
 | `npm run build`        | passed (JS 74.97 kB gzipped) |
 
-Dependencies are unchanged since the visual refinement, so `npm ci` was not rerun
-(it passed then with 0 vulnerabilities).
+Dependencies are unchanged since the visual refinement; `npm ci` was run again in
+the clean clone (below).
 
 Tests: 2 files, 189 tests, 189 passed, 0 failed, 0 skipped.
 
@@ -80,6 +82,26 @@ that the software is free of defects.
 
 The component tests replace `fetch` with a stand-in. They do not prove that the
 two applications work together; that was checked separately (below).
+
+## Clean-clone reproduction
+
+Run by the AI coding agent on 2026-12-10 in a new clone of commit `9428822`, on the
+same machine and with the same runtimes. Both fingerprints matched and the clone
+stayed clean.
+
+| Check                                          | Result                                  |
+| ---------------------------------------------- | --------------------------------------- |
+| `gofmt -l .`, `go vet ./...`, `go build ./...` | passed                                  |
+| `go test -count=1 ./...` with coverage         | 13 functions, 139 runs, 95.7%           |
+| `npm ci`                                       | 245 packages, 0 vulnerabilities         |
+| `format:check`, `lint`, `typecheck`, `build`   | passed, 0 lint warnings                 |
+| `npm run test`                                 | 189 of 189 passed                       |
+| `npm run coverage`                             | 100% (307/307, 250/250, 56/56, 259/259) |
+
+Both applications were then started from the clone (frontend on port 5174 because
+5173 was in use). In the built-in browser, with clicks and key presses: `2 + 3`
+gave `5`, `200 + 15 %` gave `230`, `5 + 2 = = =` gave `11`, `√81` gave `9`, and
+`10 ÷ 0` showed the division-by-zero error (HTTP 422).
 
 ## Browser-to-API checks
 

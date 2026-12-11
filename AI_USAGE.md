@@ -1,13 +1,13 @@
 # AI usage disclosure
 
-**Working draft — candidate review and final reconciliation required before submission.**
+**Final disclosure, reconciled on 2026-12-10. Known gaps in the prompt record are stated below.**
 
 Sezzle permits AI tooling and requests the prompts used. AI contributed substantially to planning, implementation, tests, review, corrections and documentation. This document distinguishes the candidate's decisions from AI-generated work and agent-reported verification.
 
 ## Tools and workflow
 
 - ChatGPT: requirements interpretation, architecture, agent prompts, evidence review, conceptual UX prototypes and disclosure preparation. The candidate supplied assessment requirements and project-specific guidance. Private recruiter correspondence and unrelated project material are excluded.
-- Claude Code desktop (Claude Sonnet 5.5, `claude-sonnet-5-5`, effort 4.5 as reported in later passes): local discovery, authorized Go installation, implementation, tests, Chrome checks, documentation and corrections. Reported skills and tools included Ponytail/Ponytail Full, UX Designer, Web Design Guidelines, transitions-dev, Playwright CLI, Context7, PowerShell, Bash, file tools, built-in browser and Chrome DevTools. Existing global instructions and a startup skill hook influenced the work. The final correction pass reported two web-fetch subagents for Compose documentation and release notes; the delegated prompts of that pass and of the CI pass are reproduced in the appendix.
+- Claude Code desktop (Claude Sonnet 5.5, `claude-sonnet-5-5`, effort 4.5 as reported in later passes): local discovery, authorized Go installation, implementation, tests, Chrome checks, documentation and corrections. Reported skills and tools included Ponytail/Ponytail Full, UX Designer, Web Design Guidelines, transitions-dev, Playwright CLI, Context7, PowerShell, Bash, file tools, built-in browser and Chrome DevTools. Existing global instructions and a startup skill hook influenced the work. The final correction pass reported two web-fetch subagents for Compose documentation and release notes; the delegated prompts of that pass and of the CI pass are reproduced in the appendix. The commit and publication passes used Git, the GitHub CLI and no subagents.
 - Codex: independent source/test review and test reproduction. The first review reported a GPT-6-based agent with exact variant and effort unavailable; the final review reported `gpt-6.2-sol`, high effort. Tools included PowerShell, Git, Go, Node/npm, jsdom, Playwright CLI, public documentation and, in the first review, Serena and Graphify's direct-inspection fallback. Reported skills included Ponytail, Ponytail Review, Desktop Review, UX Designer and Playwright CLI. Serena startup created ignored local files during the first review; source hashes were unchanged. No subagents were reported in either independent review.
 
 The candidate authorized the stack, local implementation and corrections, requested all optional arithmetic operations and Docker, a familiar traditional calculator experience, dark mode, Lucide icons and natural theme transitions, approved final usability improvements, and accepted the product for presentation. The candidate's original messages are reproduced below. Product acceptance is not evidence of personal runtime testing: no completed personal functional checklist has been supplied. No claim of manual authorship or manual test execution is made.
@@ -16,11 +16,11 @@ The candidate authorized the stack, local implementation and corrections, reques
 
 The final independent review reproduced 179 passing frontend tests, 100% included-file coverage, 13 Go test functions and 133 runs including subtests with 95.7% statement coverage. After targeted fixes, Claude Code reported 189 passing frontend tests, 100% included-file statements, branches, functions and lines, 13 Go test functions and 139 runs including subtests, and 95.7% backend statement coverage. Formatting, lint, typecheck, vet and builds passed. New regression tests were checked against old and corrected code. Chrome-to-Go integration was reported, including the mixed pointer/keyboard reproduction, percentages, repeated equals and error handling. See `COVERAGE.md` for exact scope and recorded commands. Coverage does not establish absence of defects. ChatGPT did not access the Windows source tree or run its tests. The post-review fixes were validated by Claude Code, not by another full independent review.
 
-Final reported source fingerprint: `26fbdb55d3ae66bf30e096ef23ec987a9639f214`. Backend fingerprint: `6efb2d61b1f72d00cabbfa0f582af8367f5b9992`. The candidate chose hosted GitHub Actions for Docker verification rather than installing Docker locally. A Docker Compose integration job and dependency-free HTTP smoke script were added; the script was checked against Go behind Vite preview, with injected failures, and version/recreation logic was tested using stand-in Docker commands. Actual Docker builds, nginx integration, backend recreation and hosted CI execution remain unverified. Application fingerprints and measured coverage were unchanged. Clean-clone reproduction, publication and submission remain pending. Safari, Firefox, physical phones, screen readers and Go race detection remain unverified. Agent browser tests included synthetic clipboard changes in earlier passes; the final pass used a stand-in clipboard.
+Final reported source fingerprint: `26fbdb55d3ae66bf30e096ef23ec987a9639f214`. Backend fingerprint: `6efb2d61b1f72d00cabbfa0f582af8367f5b9992`. The candidate chose hosted GitHub Actions for Docker verification rather than installing Docker locally. A Docker Compose integration job and dependency-free HTTP smoke script were added; the script was checked against Go behind Vite preview, with injected failures, and version/recreation logic was tested using stand-in Docker commands. Actual Docker builds, nginx integration, backend recreation and hosted CI execution remain unverified. Application fingerprints and measured coverage were unchanged. A clean clone of the initial commit `9428822625a7835327bccb8b593a1039b54db0ce` reproduced the checks, test counts, coverage and both fingerprints (see `COVERAGE.md`). Official submission has not occurred. Safari, Firefox, physical phones, screen readers and Go race detection remain unverified. Agent browser tests included synthetic clipboard changes in earlier passes; the final pass used a stand-in clipboard.
 
 ## Prompt record status
 
-Available prompt texts follow by purpose. Historical Spanish inputs are retained verbatim. Pasted transcripts may have lost Markdown formatting; they are not represented as byte-for-byte exports. The first independent Codex prompt remains a coordinator draft for an execution confirmed by its report; its exact submitted text has not been verified. Earlier job-search planning and possible rewound Claude turns are incompletely recovered; no missing text is invented. The delegated web-fetch prompts from the final correction and CI preparation passes were added later, extracted by Claude Code from its own session log with the candidate's approval (see the appendix). Evidence-only ChatGPT turns supplied agent reports, screenshots and documentation excerpts; embedded operational prompts are reproduced rather than duplicated. Historical local paths are context, not prerequisites. Private recruiter links and unrelated materials are omitted. Before submission, reconcile recoverable missing prompts, retain explicit limitations for unavailable text, append actual remaining delivery prompts, and update verification and Git status.
+Available prompt texts follow by purpose. Historical Spanish inputs are retained verbatim. Pasted transcripts may have lost Markdown formatting; they are not represented as byte-for-byte exports. The first independent Codex prompt remains a coordinator draft for an execution confirmed by its report; its exact submitted text has not been verified. Earlier job-search planning and possible rewound Claude turns are incompletely recovered; no missing text is invented. The delegated web-fetch prompts from the final correction and CI preparation passes were added later, extracted by Claude Code from its own session log with the candidate's approval (see the appendix). Evidence-only ChatGPT turns supplied agent reports, screenshots and documentation excerpts; embedded operational prompts are reproduced rather than duplicated. Historical local paths are context, not prerequisites. Private recruiter links and unrelated materials are omitted. The unavailable texts listed here remain unavailable and none are reconstructed.
 
 ## Earlier planning and methodology transfer — ChatGPT
 
@@ -2548,6 +2548,129 @@ Return a concise English report containing:
 * Actual AI tools, prompts, and any unexpected side effects.
 
 Stop after returning the report. Await explicit authorization for remote creation and publication.
+~~~~
+
+## Candidate decisions — commit and publication
+
+Written by Claude Code. The candidate answered by choosing among options Claude Code offered; the chosen labels are quoted.
+
+- Git author identity for the initial commit: "Use it as shown".
+- Keeping the historical wording and the company name in this document: "Keep it as is".
+- Adding the delegated subagent prompts: "Add them (Recommended)".
+- Publishing under the personal GitHub account `vibeewithasa`: "Yes, use vibeewithasa".
+
+## GitHub Publication & CI Verification — Claude Code
+
+Used; source: the prompt as received in the executing session.
+
+~~~~text
+GitHub Publication & CI Verification
+Objective and authorization
+Continue in:
+`C:\Projects\fullstack-calculator`
+The candidate has approved the final product, public repository visibility, the repository name `fullstack-calculator`, the existing Git author identity, and preservation of the original historical prompt wording.
+I authorize final documentation updates, repository creation on my personal GitHub account, the necessary documentation commits, pushing `main`, and verifying GitHub Actions.
+Do not submit the assessment to Sezzle.
+Verified baseline
+
+* Initial commit: `9428822625a7835327bccb8b593a1039b54db0ce`
+* Commit message: `feat: implement full-stack calculator`
+* 39 committed files.
+* Clean working tree on `main`.
+* No remotes.
+* Successful clean-clone verification.
+* 189 passing frontend tests and 100% included-file coverage.
+* 13 Go test functions, 139 runs including subtests, and 95.7% statement coverage.
+* Source fingerprint: `26fbdb55d3ae66bf30e096ef23ec987a9639f214`.
+* Backend fingerprint: `6efb2d61b1f72d00cabbfa0f582af8367f5b9992`.
+
+Docker and hosted GitHub Actions remain unverified.
+Confirm the relevant Git state and fingerprints without repeating the completed clean-clone verification or general code review.
+Final documentation
+Update the existing local AI_USAGE.md rather than replacing it with an earlier draft.
+
+* Remove the outdated working-draft status.
+* Record the successful clean-clone verification.
+* Preserve the four recovered subagent prompts and all original prompt wording.
+* Append this actual publication prompt.
+* Preserve honest limitations concerning historical prompts that remain unavailable.
+* Do not claim candidate runtime testing that has not been confirmed.
+
+Update COVERAGE.md to associate its evidence with the validated initial application commit and record the reproduced clean-clone results.
+Do not present Docker or CI as verified before successful execution.
+Confirm that the README links to both documents.
+Review the documentation changes and commit them separately using:
+`docs: finalize assessment disclosure and verification record`
+Do not amend or rewrite the initial commit.
+GitHub publication
+Verify the authenticated GitHub account using the existing GitHub CLI or available authenticated tools. Confirm that it is the candidate's intended personal account.
+Check that the repository name is available. If an existing repository conflicts, stop rather than overwrite or reuse it.
+Create and publish:
+
+* Name: `fullstack-calculator`
+* Visibility: public
+* Default branch: `main`
+* Description: A responsive full-stack calculator built with React, TypeScript, and Go, featuring seven arithmetic operations, dark mode, comprehensive testing, Docker Compose, and CI.
+
+Add relevant repository topics where supported:
+react, typescript, golang, vite, calculator, docker, github-actions, vitest, rest-api, full-stack.
+Do not add a license, deployment, release, or unrelated repository resources.
+Configure the intended remote and push the reviewed local commits normally. Do not force-push.
+Verify the actual remote URL, repository visibility, default branch, latest commit hash, and intended file inventory.
+Never expose authentication tokens or credentials.
+GitHub Actions verification
+Identify the workflow run corresponding to the published commit.
+Verify the actual outcomes of:
+
+* Frontend validation and coverage.
+* Backend validation and coverage.
+* Docker Compose integration.
+* Coverage artifact uploads.
+* Production frontend assets.
+* All seven operations through nginx.
+* Structured arithmetic errors.
+* Backend recreation and subsequent API availability.
+* Container cleanup.
+
+Inspect actual job logs and record the workflow run URL and tested commit.
+Do not infer success from workflow configuration alone.
+If a job fails, inspect the concrete failure and report its root cause. Do not weaken tests, remove assertions, bypass failures, or silently modify application code.
+Material corrections require separate authorization. Report unavailable or incomplete checks honestly.
+Final verification evidence
+If all CI jobs pass, record the actual verified workflow run, commit hash, Docker results, and coverage evidence in the relevant documentation.
+Keep historical evidence clearly associated with the commit that was actually tested.
+Any resulting documentation-only commit must be pushed normally. Confirm the final remote HEAD and its workflow status. Avoid repetitive documentation commits solely to record each subsequent documentation-only run.
+Preserve the application and backend fingerprints.
+Boundaries
+Do not:
+
+* Change application features, visual design, arithmetic semantics, dependencies, or tests.
+* Install system tools.
+* Modify global configuration.
+* Invoke Serena or Graphify.
+* Access unrelated repositories or private recruiter resources.
+* Rewrite Git history or force-push.
+* Publish private prompt-record files.
+* Deploy the application or submit the assessment.
+
+If authentication, repository ownership, permission, or account identity cannot be verified, stop and report the blocker.
+Final report
+Return a concise English report containing:
+
+* Public repository URL, visibility, owner, and default branch.
+* Local and remote commit hashes.
+* Documentation and AI disclosure status.
+* Remote file inventory and repository hygiene.
+* GitHub Actions run URL and actual results for all three jobs.
+* Docker integration and backend recreation evidence.
+* Coverage artifact availability.
+* Final source fingerprints.
+* Remaining limitations, failed checks, or delivery blockers.
+* Actual AI tools and prompts used.
+* Confirmation that official submission has not occurred.
+
+Stop for candidate and coordinator review.
+Do not submit the assessment.
 ~~~~
 
 ## Appendix — Delegated subagent prompts — Claude Code
