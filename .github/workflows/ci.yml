@@ -101,7 +101,10 @@ jobs:
           }
           backend_before="$(state backend)"
           frontend_before="$(state frontend)"
-          docker compose up --detach --force-recreate backend
+          # A new backend label forces a recreate. Name no service: naming `backend`
+          # would leave the frontend out of the project and skip `restart: true`.
+          printf 'services:\n  backend:\n    labels:\n      ci.recreate: "1"\n' |
+            docker compose -f compose.yaml -f - up --detach
           backend_after="$(state backend)"
           frontend_after="$(state frontend)"
 

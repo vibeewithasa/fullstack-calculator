@@ -103,6 +103,15 @@ Both applications were then started from the clone (frontend on port 5174 becaus
 gave `5`, `200 + 15 %` gave `230`, `5 + 2 = = =` gave `11`, `√81` gave `9`, and
 `10 ÷ 0` showed the division-by-zero error (HTTP 422).
 
+## GitHub Actions
+
+[Run 48682525425](https://github.com/vibeewithasa/fullstack-calculator/actions/runs/48682525425),
+commit `e3d45f59826e55253c9f6a1f8bd48b3bf90ff123`: **failed**. The backend and
+frontend jobs passed and uploaded their coverage artifacts. In the Compose job the
+images built and the smoke test passed through nginx, then the check that the
+frontend restarts failed: `up --force-recreate backend` left the frontend out of
+the Compose project. The services were removed afterwards.
+
 ## Browser-to-API checks
 
 Run by the AI coding agent in headless-controlled Chrome against the production
@@ -166,13 +175,12 @@ From the expanded calculator, before this refinement:
 
 ## Not verified
 
-- Docker images and Compose: Docker was not available. The `restart: true`
-  dependency was checked against the Compose documentation and release notes
-  (added in 2.17.0), not run.
+- Docker on the development machine, which does not have it.
+- A frontend restart after Compose recreates the backend: not yet seen in a run.
 - A real clipboard write after the review corrections; the call itself is
   unchanged.
-- The GitHub Actions workflow: never run; only parsed as YAML.
-- Screen readers, Firefox, Safari, real phones, macOS, Linux, Node 24 and 26.
+- Screen readers, Firefox, Safari, real phones, macOS, Linux outside CI, Node 24
+  and 26.
 - Hover and press feedback on a physical touch screen.
 - `Cmd+V` on macOS, pasting through a context menu, and whether any mobile
   browser applies the changed `theme-color` to its bar.

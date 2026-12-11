@@ -2673,6 +2673,26 @@ Stop for candidate and coordinator review.
 Do not submit the assessment.
 ~~~~
 
+## Targeted CI Correction — Claude Code
+
+Used; source: the prompt as received in the executing session. It authorized the correction after the first hosted run failed: `docker compose up --force-recreate backend` recreated the backend but did not restart the frontend, because naming only the backend leaves the frontend out of the Compose project.
+
+~~~~text
+Yes, I authorize the targeted CI correction.
+
+Apply the proposed Compose override, preserve all existing assertions, and correct the README to describe the actual scope of dependency restarts.
+
+Commit and push the changes to main of vibeewithasa/fullstack-calculator. Verify all three CI jobs, including backend recreation, frontend restart, post-recreation API availability, coverage artifacts, and cleanup.
+
+Record this authorization and the actual verification results in AI_USAGE.md and the relevant documentation.
+
+Do not modify application source, dependencies, or arithmetic behavior. Do not weaken checks or rewrite Git history.
+
+If CI passes, confirm the final remote commit and workflow status. If it fails, report the concrete failure.
+
+Do not submit the assessment to Sezzle.
+~~~~
+
 ## Appendix — Delegated subagent prompts — Claude Code
 
 Written by Claude Code, not by the candidate. Extracted verbatim from the session log. No other delegations appear in that log.

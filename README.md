@@ -60,9 +60,9 @@ The API reads an optional `ADDR` environment variable (default
 
 ## Run it with Docker (optional)
 
-> **Not verified.** Docker was not available on the development machine, so these
-> images have never been built or run. The [CI workflow](#tests-and-checks) has a
-> job that would verify them, which has not run either.
+> Docker was not available on the development machine. These images are built and
+> run by the [CI workflow](#tests-and-checks) on GitHub; the results are in
+> [COVERAGE.md](COVERAGE.md).
 
 ```sh
 docker compose up --build
@@ -80,10 +80,18 @@ The frontend image builds the app and serves it with nginx, which forwards
 loopback. The backend port is not exposed to the host.
 
 nginx looks up the backend's address only when it starts, so the frontend's
-dependency on the backend sets `restart: true` (Compose 2.17 or later): Compose
-restarts nginx after it recreates or restarts the backend itself. It does not
-cover a restart made outside Compose, such as `docker restart` or the engine
-restarting a crashed container. If `/api` then returns `502`, run
+dependency on the backend sets `restart: true` (Compose 2.17 or later). It
+applies only when the Compose command also covers the frontend:
+
+- `docker compose up` with no service names restarts nginx when it recreates the
+  backend, for example `docker compose up --build` after a backend change.
+- `docker compose restart backend` also restarts nginx (from Compose's source; CI
+  does not exercise it).
+- A command that names only the backend, such as `docker compose up backend`, and
+  a restart made outside Compose, such as `docker restart` or the engine
+  restarting a crashed container, leave nginx running.
+
+If `/api` returns `502` after the backend changed, run
 `docker compose restart frontend`.
 
 ## Using the calculator
@@ -358,14 +366,13 @@ Compose setup on the same runner:
 - runs [`.github/scripts/compose-smoke.mjs`](.github/scripts/compose-smoke.mjs)
   against `http://127.0.0.1:3000`: the built page and its assets, then all seven
   operations and two errors, with the API reached through nginx;
-- force-recreates the backend, checks that Compose also restarted the frontend,
-  reports whether the backend's IP address changed, and runs the script again;
+- makes `docker compose up` recreate the backend by adding a label to it, checks
+  that Compose also restarted the frontend, reports whether the backend's IP
+  address changed, and runs the script again;
 - prints status and logs if a step fails, and always removes the services.
 
-This is an HTTP smoke test, not a browser test. The workflow has **never run on
-GitHub**. Locally, the file was parsed as YAML, the script passed against the Go
-API behind `vite preview` (not nginx), and the shell logic was run with stand-ins
-for `docker`. No Docker command in it has been executed.
+This is an HTTP smoke test, not a browser test. Results of hosted runs are
+recorded in [COVERAGE.md](COVERAGE.md).
 
 ## Known limitations
 
@@ -382,8 +389,8 @@ for `docker`. No Docker command in it has been executed.
   `curl.exe`.
 - There are no automated end-to-end tests in the repository; browser-to-API
   behavior was checked in a real browser during development.
-- Not checked: the Docker images, a GitHub Actions run, screen readers, Firefox,
-  Safari, real phones, macOS, Linux, Node 24 and 26.
+- Not checked: Docker outside CI, screen readers, Firefox, Safari, real phones,
+  macOS, Linux outside CI, Node 24 and 26.
 
 ## AI usage
 
