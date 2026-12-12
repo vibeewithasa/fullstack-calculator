@@ -396,3 +396,7 @@ recorded in [COVERAGE.md](COVERAGE.md).
 
 AI tools were used in this project. [AI_USAGE.md](AI_USAGE.md) records the
 tools, the prompts and the gaps in that record.
+
+## Diagnosing a local connection failure
+
+If the interface opens but a calculation fails, first send the documented API example directly to port 8080. Then inspect the browser Network panel for the relative `/api/calculate` request on the Vite origin. A successful direct request and a failed proxied one point to the proxy or port configuration, rather than arithmetic. Check both servers' terminal output before editing CORS or changing the client URL.
