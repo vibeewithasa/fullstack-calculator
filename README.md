@@ -412,3 +412,7 @@ When diagnosing a surprising result, record the original pasted text, the operan
 ## Manual cancellation and slow-request scenario
 
 Use a disposable local session and browser network throttling to delay a calculation. Enter another key while the request is pending, then press AC before it resolves. Verify that the cleared display is not overwritten by the old response and that a fresh calculation works. Separately test a failed request and record whether pending input is discarded. This complements, but does not replace, the automated state tests.
+
+## Manual theme checks
+
+In a clean browser profile, test the initial OS theme, an explicit toggle, reload, and changing the OS preference after an explicit choice. Confirm the calculator's current value does not change when toggling. Repeat with reduced motion and blocked browser storage; record browser version and observed persistence rather than assuming all platforms behave identically.
