@@ -408,3 +408,7 @@ For a browser check, compare keypad and physical-keyboard input for `5 + 2 = = =
 ## Checking numeric conversion
 
 When diagnosing a surprising result, record the original pasted text, the operand displayed as sent, the Network request's JSON and the result. Compare `9007199254740993` with `9007199254740992` and `0.1 + 0.2`; a precision warning is not an arbitrary-precision implementation. Do not use these results to reconcile financial records.
+
+## Manual cancellation and slow-request scenario
+
+Use a disposable local session and browser network throttling to delay a calculation. Enter another key while the request is pending, then press AC before it resolves. Verify that the cleared display is not overwritten by the old response and that a fresh calculation works. Separately test a failed request and record whether pending input is discarded. This complements, but does not replace, the automated state tests.
