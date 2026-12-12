@@ -400,3 +400,7 @@ tools, the prompts and the gaps in that record.
 ## Diagnosing a local connection failure
 
 If the interface opens but a calculation fails, first send the documented API example directly to port 8080. Then inspect the browser Network panel for the relative `/api/calculate` request on the Vite origin. A successful direct request and a failed proxied one point to the proxy or port configuration, rather than arithmetic. Check both servers' terminal output before editing CORS or changing the client URL.
+
+## Manual keyboard regression cases
+
+For a browser check, compare keypad and physical-keyboard input for `5 + 2 = = =` (11), `2 + 3 × 4 =` (20), and `200 + 15 % =` (230). With keyboard focus on a button, check Enter and Space before and after entering a calculation. Verify that a held operator does not enqueue repeated calculations. These are proposed checks, not newly executed test results.
