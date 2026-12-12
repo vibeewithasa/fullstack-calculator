@@ -416,3 +416,7 @@ Use a disposable local session and browser network throttling to delay a calcula
 ## Manual theme checks
 
 In a clean browser profile, test the initial OS theme, an explicit toggle, reload, and changing the OS preference after an explicit choice. Confirm the calculator's current value does not change when toggling. Repeat with reduced motion and blocked browser storage; record browser version and observed persistence rather than assuming all platforms behave identically.
+
+## Additional API contract smoke cases
+
+Against a local API only, compare a valid `add` request with a malformed JSON body, a valid body containing an unknown operation, and `divide` with operands `[1,0]`. Expected statuses are 200, 400, 400 and 422 respectively. Record the JSON error code as well as the HTTP status; a failed transport request is not an arithmetic error. These checks have not been rerun as part of this documentation change.
