@@ -404,3 +404,7 @@ If the interface opens but a calculation fails, first send the documented API ex
 ## Manual keyboard regression cases
 
 For a browser check, compare keypad and physical-keyboard input for `5 + 2 = = =` (11), `2 + 3 × 4 =` (20), and `200 + 15 % =` (230). With keyboard focus on a button, check Enter and Space before and after entering a calculation. Verify that a held operator does not enqueue repeated calculations. These are proposed checks, not newly executed test results.
+
+## Checking numeric conversion
+
+When diagnosing a surprising result, record the original pasted text, the operand displayed as sent, the Network request's JSON and the result. Compare `9007199254740993` with `9007199254740992` and `0.1 + 0.2`; a precision warning is not an arbitrary-precision implementation. Do not use these results to reconcile financial records.
